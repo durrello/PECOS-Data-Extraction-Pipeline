@@ -10,7 +10,7 @@ set -e
 # ----------------------------
 REGION="us-east-1"
 ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
-BUCKET="primus-backend-bucket-terraform"
+BUCKET="durrell-backend-bucket-terraform"
 PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 echo "🗑️  Starting PECOS Pipeline Teardown"

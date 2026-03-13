@@ -14,9 +14,9 @@ pipeline:
 # input from S3 and write Parquet output to S3. This is the
 # fix for the "success but empty output folder" bug.
 paths:
-  base_input_dir:  "s3://primus-backend-bucket-terraform/data/input"
-  base_output_dir: "s3://primus-backend-bucket-terraform/data/output"
-  log_dir:         "s3://primus-backend-bucket-terraform/logs"
+  base_input_dir:  "s3://durrell-backend-bucket-terraform/data/input"
+  base_output_dir: "s3://durrell-backend-bucket-terraform/data/output"
+  log_dir:         "s3://durrell-backend-bucket-terraform/logs"
   state_machine_dir: "state_machine"
 
 # ── Local overrides (for running on your laptop) ─────────────

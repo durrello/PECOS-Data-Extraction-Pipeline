@@ -31,7 +31,7 @@ set -euo pipefail
 # ── Configuration ─────────────────────────────────────────────
 REGION="us-east-1"
 ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
-BUCKET="primus-backend-bucket-terraform"
+BUCKET="durrell-backend-bucket-terraform"
 PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PIPELINE_ENV="${1:-dev}"
 EMAIL="${2:-durrell.gemuh.a@gmail.com}"
