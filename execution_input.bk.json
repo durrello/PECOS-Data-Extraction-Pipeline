@@ -1,0 +1,8 @@
+{
+  "trigger_source": "bootstrap",
+  "run_date": "2026-03-10",
+  "environment": "production",
+  "config_s3_uri": "s3://primus-backend-bucket-terraform/config/pipeline_config.yaml",
+  "input_s3_prefix": "s3://primus-backend-bucket-terraform/data/input/",
+  "output_s3_prefix": "s3://primus-backend-bucket-terraform/data/output/"
+}

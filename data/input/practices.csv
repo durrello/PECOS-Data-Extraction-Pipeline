@@ -1,0 +1,12 @@
+practice_id,practice_name,address_line1,address_line2,city,state,zip,phone,enrollment_date,status,group_npi,pac_id,num_providers,specialty_mix
+P001,Westside Medical Group,1234 Sunset Blvd,Suite 100,Los Angeles,CA,90210,3105551001,2015-01-15,A,1111111111,9876543210,12,Primary Care
+P002,Houston Health Partners,5678 Main St,,Houston,TX,77001,7135552002,2014-06-20,A,2222222222,9876543211,25,Multi-Specialty
+P003,NYC Children's Practice,910 Park Ave,Floor 3,New York,NY,10001,2125553003,2016-03-10,A,3333333333,9876543212,8,Pediatrics
+P004,Sunshine Health Clinic,321 Ocean Dr,,Miami,FL,33101,3055554004,2018-11-05,A,4444444444,9876543213,15,Primary Care
+P005,Northwest Orthopedics,654 Pine St,Building B,Seattle,WA,98101,2065555005,2013-09-18,A,5555555555,9876543214,20,Orthopedics
+P006,Mountain View Health,987 Colfax Ave,,Denver,CO,80201,7205556006,2019-04-22,A,6666666666,9876543215,10,Primary Care
+P007,Desert Women's Health,147 Camelback Rd,Suite 200,Phoenix,AZ,85001,6025557007,2017-07-14,A,7777777777,9876543216,6,OB-GYN
+P008,Chicago Skin Institute,258 Michigan Ave,,Chicago,IL,60601,3125558008,2016-02-28,A,8888888888,9876543217,9,Dermatology
+P009,Boston Neuro Associates,369 Commonwealth Ave,Suite 500,Boston,MA,02101,6175559009,2012-10-31,A,9999999999,9876543218,14,Neurology
+P010,Pacific Mind Health,741 Burnside St,,Portland,OR,97201,5035550010,2020-03-17,A,1010101010,9876543219,7,Behavioral Health
+P011,Atlanta Family Care,852 Peachtree St,Office 3,Atlanta,GA,30301,4045551011,2015-08-12,I,1011111111,9876543220,18,Primary Care

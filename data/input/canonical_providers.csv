@@ -1,0 +1,13 @@
+canonical_id,npi,pac_id,provider_type,first_name,last_name,practice_name,is_organization,primary_specialty,secondary_specialty,state,zip,last_updated,medicare_participation,medicaid_participation,telehealth
+C001,1234567890,1234567890,Individual,John,Smith,,N,Family Medicine,Geriatrics,CA,90210,2023-01-15,Y,Y,Y
+C002,2345678901,2345678901,Individual,Emily,Johnson,,N,Internal Medicine,Endocrinology,TX,77001,2023-02-20,Y,N,Y
+C003,3456789012,3456789012,Individual,Michael,Williams,,N,Pediatrics,,NY,10001,2023-01-05,Y,Y,N
+C004,4567890123,4567890123,Individual,Sarah,Brown,,N,Nurse Practitioner,Family Medicine,FL,33101,2023-03-10,Y,Y,Y
+C005,5678901234,5678901234,Individual,Robert,Davis,,N,Orthopedic Surgery,Sports Medicine,WA,98101,2023-01-25,Y,N,N
+C006,6789012345,6789012345,Individual,Amanda,Miller,,N,Physician Assistant,Emergency Medicine,CO,80201,2023-04-01,Y,Y,Y
+C007,7890123456,7890123456,Individual,James,Wilson,,N,Obstetrics,Gynecology,AZ,85001,2023-02-14,Y,Y,N
+C008,8901234567,8901234567,Individual,Lisa,Moore,,N,Dermatology,Cosmetic Surgery,IL,60601,2023-03-22,Y,N,Y
+C009,9012345678,9012345678,Individual,David,Taylor,,N,Neurology,Epilepsy,MA,02101,2023-01-30,Y,Y,Y
+C010,1123456789,1123456789,Individual,Karen,Anderson,,N,Psychiatry,Addiction Medicine,OR,97201,2023-04-15,Y,Y,Y
+C011,1111111111,9876543210,Organization,,,,Y,Multi-Specialty,,CA,90210,2023-02-01,Y,Y,Y
+C012,2222222222,9876543211,Organization,,,,Y,Multi-Specialty,,TX,77001,2023-03-05,Y,Y,N

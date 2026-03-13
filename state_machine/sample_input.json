@@ -1,0 +1,22 @@
+{
+  "comment": "Sample execution input for PECOS pipeline - local run",
+  "trigger_source": "manual",
+  "run_date": "2026-03-10",
+  "environment": "local",
+  "emr_cluster_id": "j-SIMULATED-LOCAL",
+  "config_s3_uri": "config/pipeline_config.yaml",
+  "input_s3_prefix": "data/input/",
+  "output_s3_prefix": "data/output/",
+  "notification_overrides": {
+    "enabled": true,
+    "mode": "local"
+  },
+  "dataset_filter": null,
+  "dry_run": false,
+  "tags": {
+    "project": "PECOS",
+    "team": "data-engineering",
+    "cost_center": "CC-4821",
+    "owner": "durrell.gemuh.a@gmail.com"
+  }
+}

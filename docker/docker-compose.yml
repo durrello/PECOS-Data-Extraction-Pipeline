@@ -1,0 +1,33 @@
+version: "3.9"
+
+# ─────────────────────────────────────────────────────────────
+# PECOS Pipeline — Docker Compose
+# Runs the pipeline in an isolated container with volume mounts
+# so output Parquet files and logs are accessible on the host.
+# ─────────────────────────────────────────────────────────────
+
+services:
+  pecos-pipeline:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: pecos-pipeline
+    environment:
+      - PYTHONPATH=/app
+      - PYSPARK_PYTHON=python3
+      - SPARK_LOCAL_IP=127.0.0.1
+      # AWS credentials (for real S3/SNS — not needed for local mode)
+      # - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID}
+      # - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY}
+      # - AWS_DEFAULT_REGION=us-east-1
+    volumes:
+      # Persist outputs and logs to host
+      - ../data/output:/app/data/output
+      - ../logs:/app/logs
+      # Mount input data (read-only)
+      - ../data/input:/app/data/input:ro
+    command: >
+      python state_machine/pipeline_orchestrator.py
+        --input state_machine/sample_input.json
+        --config config/pipeline_config.yaml
+    restart: "no"

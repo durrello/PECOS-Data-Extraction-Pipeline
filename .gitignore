@@ -1,0 +1,5 @@
+.venv
+s3*
+logs/*
+data/output/*
+__pycache__/

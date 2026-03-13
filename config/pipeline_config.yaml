@@ -1,0 +1,148 @@
+# ─────────────────────────────────────────────────────────────
+# PECOS Data Extraction Pipeline — Master Configuration
+#
+# ─────────────────────────────────────────────────────────────
+
+pipeline:
+  name: "PECOS-Extraction-Pipeline"
+  version: "1.1.0"
+  environment: "local"            # local | dev | staging | prod
+  execution_id_prefix: "PECOS"
+
+# ── S3 paths (used on AWS: EMR / Glue) ───────────────────────
+# IMPORTANT: All paths here are S3 URIs. The ETL scripts read
+# input from S3 and write Parquet output to S3. This is the
+# fix for the "success but empty output folder" bug.
+paths:
+  base_input_dir:  "s3://primus-backend-bucket-terraform/data/input"
+  base_output_dir: "s3://primus-backend-bucket-terraform/data/output"
+  log_dir:         "s3://primus-backend-bucket-terraform/logs"
+  state_machine_dir: "state_machine"
+
+# ── Local overrides (for running on your laptop) ─────────────
+# When running locally, set environment: local above and change
+# the three paths below to local dirs, OR export:
+#   export PECOS_BASE_INPUT=data/input
+#   export PECOS_BASE_OUTPUT=data/output
+#   export PECOS_LOG_DIR=logs
+local_paths:
+  base_input_dir:  "data/input"
+  base_output_dir: "data/output"
+  log_dir:         "logs"
+
+spark:
+  app_name: "PECOS-ETL"
+  master: "local[*]"            # Overridden to "yarn" by EMR at runtime
+  log_level: "WARN"
+  configs:
+    spark.sql.shuffle.partitions: "4"
+    spark.default.parallelism: "4"
+    spark.sql.adaptive.enabled: "true"
+    spark.sql.parquet.compression.codec: "snappy"
+    # S3A settings — critical for EMR to write Parquet to S3 correctly
+    spark.hadoop.fs.s3a.impl: "org.apache.hadoop.fs.s3a.S3AFileSystem"
+    spark.hadoop.mapreduce.fileoutputcommitter.algorithm.version: "2"
+
+datasets:
+  clinicians:
+    input_file: "clinicians.csv"
+    output_dir: "clinicians"
+    partition_by: ["state"]
+    primary_key: "npi"
+    active_status_value: "A"
+    required_columns:
+      - npi
+      - last_name
+      - first_name
+      - credential
+      - specialty_code
+      - specialty_description
+      - state
+      - zip
+      - enrollment_date
+      - status
+      - practice_name
+      - pac_id
+
+  practices:
+    input_file: "practices.csv"
+    output_dir: "practices"
+    partition_by: ["state"]
+    primary_key: "practice_id"
+    active_status_value: "A"
+    required_columns:
+      - practice_id
+      - practice_name
+      - address_line1
+      - address_line2
+      - city
+      - state
+      - zip
+      - phone
+      - enrollment_date
+      - status
+      - group_npi
+      - pac_id
+      - num_providers
+      - specialty_mix
+
+  canonical_providers:
+    input_file: "canonical_providers.csv"
+    output_dir: "canonical_providers"
+    partition_by: ["state"]
+    primary_key: "canonical_id"
+    required_columns:
+      - canonical_id
+      - npi
+      - pac_id
+      - provider_type
+      - first_name
+      - last_name
+      - practice_name
+      - is_organization
+      - primary_specialty
+      - secondary_specialty
+      - state
+      - zip
+      - last_updated
+      - medicare_participation
+      - medicaid_participation
+      - telehealth
+
+  detail_tables:
+    input_file: "detail_tables.csv"
+    output_dir: "detail_tables"
+    partition_by: ["state", "status"]
+    primary_key: "enrollment_id"
+    active_status_value: "A"
+    required_columns:
+      - enrollment_id
+      - npi
+      - pac_id
+      - enrollment_type
+      - enrollment_date
+      - effective_date
+      - termination_date
+      - status
+      - reason_code
+      - reason_description
+      - state
+      - program_type
+      - specialty_code
+      - reassignment_flag
+      - group_npi
+
+notifications:
+  enabled: true
+  mode: "sns"                   # local | sns
+  sns_topic_arn: "arn:aws:sns:us-east-1:ACCOUNT_ID:pecos-pipeline-notifications"
+
+retries:
+  max_attempts: 3
+  backoff_rate: 2
+  interval_seconds: 30
+
+logging:
+  level: "INFO"
+  format: "%(asctime)s | %(levelname)-8s | %(name)s | %(message)s"
+  date_format: "%Y-%m-%dT%H:%M:%S"

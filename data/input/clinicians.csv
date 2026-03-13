@@ -1,0 +1,12 @@
+npi,last_name,first_name,credential,specialty_code,specialty_description,state,zip,enrollment_date,status,practice_name,pac_id
+1234567890,Smith,John,MD,207Q00000X,Family Medicine,CA,90210,2018-03-15,A,Westside Medical Group,1234567890
+2345678901,Johnson,Emily,DO,207R00000X,Internal Medicine,TX,77001,2019-07-22,A,Houston Health Partners,2345678901
+3456789012,Williams,Michael,MD,208000000X,Pediatrics,NY,10001,2017-01-10,A,NYC Children's Practice,3456789012
+4567890123,Brown,Sarah,NP,363L00000X,Nurse Practitioner,FL,33101,2020-05-18,A,Sunshine Health Clinic,4567890123
+5678901234,Davis,Robert,MD,207X00000X,Orthopedic Surgery,WA,98101,2016-11-30,A,Northwest Orthopedics,5678901234
+6789012345,Miller,Amanda,PA,363A00000X,Physician Assistant,CO,80201,2021-02-14,A,Mountain View Health,6789012345
+7890123456,Wilson,James,MD,207V00000X,Obstetrics,AZ,85001,2018-09-05,A,Desert Women's Health,7890123456
+8901234567,Moore,Lisa,MD,207N00000X,Dermatology,IL,60601,2019-12-20,A,Chicago Skin Institute,8901234567
+9012345678,Taylor,David,MD,208G00000X,Neurology,MA,02101,2015-06-25,A,Boston Neuro Associates,9012345678
+1123456789,Anderson,Karen,MD,207T00000X,Psychiatry,OR,97201,2022-01-08,A,Pacific Mind Health,1123456789
+1234567891,Thomas,Mark,MD,207Q00000X,Family Medicine,GA,30301,2017-04-12,I,Atlanta Family Care,1234567891

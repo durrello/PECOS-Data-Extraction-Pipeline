@@ -1,0 +1,206 @@
+{
+  "Comment": "PECOS Data Extraction Pipeline v1.2 — 4 Glue jobs in parallel without delays.",
+  "StartAt": "ValidateInput",
+  "States": {
+
+    "ValidateInput": {
+      "Type": "Pass",
+      "Parameters": {
+        "execution_id.$":     "$$.Execution.Name",
+        "pipeline_version":   "1.2.0",
+        "environment.$":      "$.environment",
+        "trigger_source.$":   "$.trigger_source",
+        "run_date.$":         "$.run_date",
+        "config_s3_uri.$":    "$.config_s3_uri",
+        "input_s3_prefix.$":  "$.input_s3_prefix",
+        "output_s3_prefix.$": "$.output_s3_prefix",
+        "validated": true
+      },
+      "Next": "ExtractParallel"
+    },
+
+    "ExtractParallel": {
+      "Type": "Parallel",
+      "Comment": "Runs all four Glue ETL jobs in parallel without delays.",
+      "Branches": [
+
+        {
+          "StartAt": "RunClinicians",
+          "States": {
+            "RunClinicians": {
+              "Type": "Task",
+              "Resource": "arn:aws:states:::glue:startJobRun.sync",
+              "Parameters": {
+                "JobName": "PECOS-Clinicians-ETL",
+                "Arguments": {
+                  "--execution-id.$":                    "$.execution_id",
+                  "--config.$":                          "$.config_s3_uri",
+                  "--enable-continuous-cloudwatch-log":  "true",
+                  "--enable-metrics":                    "true"
+                }
+              },
+              "Catch": [
+                {
+                  "ErrorEquals": ["States.ALL"],
+                  "ResultPath": "$.error",
+                  "Next": "CliniciansJobFailed"
+                }
+              ],
+              "ResultPath": "$.clinicians_result",
+              "End": true
+            },
+            "CliniciansJobFailed": {
+              "Type": "Fail",
+              "Error": "CliniciansETLFailed",
+              "Cause": "Clinicians Glue job failed"
+            }
+          }
+        },
+
+        {
+          "StartAt": "RunPractices",
+          "States": {
+            "RunPractices": {
+              "Type": "Task",
+              "Resource": "arn:aws:states:::glue:startJobRun.sync",
+              "Parameters": {
+                "JobName": "PECOS-Practices-ETL",
+                "Arguments": {
+                  "--execution-id.$":                    "$.execution_id",
+                  "--config.$":                          "$.config_s3_uri",
+                  "--enable-continuous-cloudwatch-log":  "true",
+                  "--enable-metrics":                    "true"
+                }
+              },
+              "Catch": [
+                {
+                  "ErrorEquals": ["States.ALL"],
+                  "ResultPath": "$.error",
+                  "Next": "PracticesJobFailed"
+                }
+              ],
+              "ResultPath": "$.practices_result",
+              "End": true
+            },
+            "PracticesJobFailed": {
+              "Type": "Fail",
+              "Error": "PracticesETLFailed",
+              "Cause": "Practices Glue job failed"
+            }
+          }
+        },
+
+        {
+          "StartAt": "RunCanonicalProviders",
+          "States": {
+            "RunCanonicalProviders": {
+              "Type": "Task",
+              "Resource": "arn:aws:states:::glue:startJobRun.sync",
+              "Parameters": {
+                "JobName": "PECOS-CanonicalProviders-ETL",
+                "Arguments": {
+                  "--execution-id.$":                    "$.execution_id",
+                  "--config.$":                          "$.config_s3_uri",
+                  "--enable-continuous-cloudwatch-log":  "true",
+                  "--enable-metrics":                    "true"
+                }
+              },
+              "Catch": [
+                {
+                  "ErrorEquals": ["States.ALL"],
+                  "ResultPath": "$.error",
+                  "Next": "CanonicalProvidersJobFailed"
+                }
+              ],
+              "ResultPath": "$.canonical_result",
+              "End": true
+            },
+            "CanonicalProvidersJobFailed": {
+              "Type": "Fail",
+              "Error": "CanonicalProvidersETLFailed",
+              "Cause": "Canonical Providers Glue job failed"
+            }
+          }
+        },
+
+        {
+          "StartAt": "RunDetailTables",
+          "States": {
+            "RunDetailTables": {
+              "Type": "Task",
+              "Resource": "arn:aws:states:::glue:startJobRun.sync",
+              "Parameters": {
+                "JobName": "PECOS-DetailTables-ETL",
+                "Arguments": {
+                  "--execution-id.$":                    "$.execution_id",
+                  "--config.$":                          "$.config_s3_uri",
+                  "--enable-continuous-cloudwatch-log":  "true",
+                  "--enable-metrics":                    "true"
+                }
+              },
+              "Catch": [
+                {
+                  "ErrorEquals": ["States.ALL"],
+                  "ResultPath": "$.error",
+                  "Next": "DetailTablesJobFailed"
+                }
+              ],
+              "ResultPath": "$.detail_result",
+              "End": true
+            },
+            "DetailTablesJobFailed": {
+              "Type": "Fail",
+              "Error": "DetailTablesETLFailed",
+              "Cause": "Detail Tables Glue job failed"
+            }
+          }
+        }
+
+      ],
+      "ResultPath": "$.parallel_results",
+      "Catch": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "ResultPath": "$.parallel_error",
+          "Next": "NotifyFailure"
+        }
+      ],
+      "Next": "NotifySuccess"
+    },
+
+    "NotifySuccess": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::sns:publish",
+      "Parameters": {
+        "TopicArn": "arn:aws:sns:${REGION}:${ACCOUNT_ID}:pecos-pipeline-notifications",
+        "Subject": "SUCCESS: PECOS Pipeline Completed",
+        "Message.$": "States.JsonToString($)"
+      },
+      "ResultPath": "$.notification_result",
+      "Next": "PipelineSucceed"
+    },
+
+    "NotifyFailure": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::sns:publish",
+      "Parameters": {
+        "TopicArn": "arn:aws:sns:${REGION}:${ACCOUNT_ID}:pecos-pipeline-notifications",
+        "Subject": "FAILED: PECOS Pipeline Error",
+        "Message.$": "States.JsonToString($)"
+      },
+      "ResultPath": "$.notification_result",
+      "Next": "PipelineFail"
+    },
+
+    "PipelineSucceed": {
+      "Type": "Succeed"
+    },
+
+    "PipelineFail": {
+      "Type": "Fail",
+      "Error": "PECOSPipelineFailed",
+      "Cause": "One or more Glue ETL jobs failed. Check CloudWatch Logs."
+    }
+
+  }
+}
